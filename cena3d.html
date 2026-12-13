@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projeção mongeana em 3D</title>
+<meta name="claude:search" content="Cena 3D interativa de geometria descritiva que mostra o sistema de projeção mongeana: planos de projeção horizontal e vertical, linha de terra, diedros, um ponto com suas projeções, planos de topo e vertical com sólidos assentados. Um botão anima o rebatimento do plano horizontal para formar a épura. Lembra uma maquete virtual de sala de aula de desenho técnico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#14181d,#ecedef);--mute:light-dark(#5b636c,#a3aab2);--line:light-dark(#d9dde2,#2c3138);--grid:light-dark(#eef1f4,#1a1e23);--red:light-dark(#e4002b,#ff4d5e);--soft:light-dark(#f4f5f7,#1b1f24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;font-stretch:112%;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{border-top:10px solid var(--ink);padding-bottom:0}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-stretch:112%;font-size:20px}
+.brand span{color:var(--mute);font-weight:500;font-stretch:100%;font-size:15px;margin-left:8px}
+.head .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,52px)}
+.kick{color:var(--mute);margin:0 0 6px}
+p.sub{max-width:52ch;margin:0;color:var(--mute)}
+</style>
+<div class="band top"><div class="wrap"><div class="brand">Traço a traço<span>projeção mongeana</span></div></div></div>
+<header class="band head" style="padding-bottom:20px"><div class="wrap"><div><p class="kick">Geometria descritiva · sistema de Monge</p><h1>Projeção mongeana em 3D</h1></div><p class="sub">Gire a maquete com o mouse ou o dedo. Use os botões para trocar o conteúdo e para rebater π′ sobre π″ e formar a épura.</p></div></header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+#box{position:relative;height:clamp(380px,62vh,640px);border:1.5px solid var(--ink);background:var(--soft);touch-action:none;overflow:hidden}
+#box canvas{display:block}
+.lb{font:700 14px Archivo,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--bg) 70%,transparent);padding:0 4px;white-space:nowrap}
+.lb.r{color:var(--red)}.lb.m{color:var(--mute);font-weight:600}
+.panel{display:flex;flex-direction:column;gap:16px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.act button{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.act{display:flex;flex-wrap:wrap;gap:8px}
+.act #ep{background:var(--red);border-color:var(--red);color:#fff;flex:1}
+#ttl{font-size:clamp(22px,2.6vw,28px)}
+#txt{margin:0;font-size:17px;max-width:46ch}
+.sl label{display:flex;justify-content:space-between;font-weight:700}
+.sl input{width:100%;accent-color:var(--red);height:40px}
+#coord{font-size:clamp(24px,3vw,32px);font-weight:800;font-stretch:112%;margin:0}
+#coord span{color:var(--red)}
+.hint{font-size:13px;color:var(--mute);margin:0}
+#ld{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+#ck{position:absolute;opacity:0;pointer-events:none}
+</style>
+<main class="band" style="padding-top:8px">
+ <div class="wrap stage">
+  <div id="box"><p id="ld">Carregando a cena 3D…</p></div>
+  <div class="panel">
+   <div class="seg" role="group" aria-label="Conteúdo">
+    <button type="button" data-m="pt" aria-pressed="true">Ponto</button>
+    <button type="button" data-m="topo" aria-pressed="false">Plano de topo</button>
+    <button type="button" data-m="vert" aria-pressed="false">Plano vertical</button>
+   </div>
+   <h2 id="ttl">Ponto e projeções</h2>
+   <p id="txt"></p>
+   <div id="ptc">
+    <p id="coord"></p>
+    <div class="sl"><label for="yy">Afastamento y <span id="yv"></span></label><input id="yy" type="range" min="-50" max="50" step="5" value="30"></div>
+    <div class="sl"><label for="zz">Cota z <span id="zv"></span></label><input id="zz" type="range" min="-50" max="50" step="5" value="40"></div>
+   </div>
+   <div class="act">
+    <button id="ep" type="button">Formar a épura</button>
+    <button id="vw" type="button">Vista inicial</button>
+   </div>
+   <p class="hint">Notação da apostila do DEGRAF/UFPR: π′ plano horizontal, π″ plano vertical, A′ projeção horizontal, A″ projeção vertical. Medidas em mm.</p>
+  </div>
+ </div>
+ <span id="ck" style="color:var(--ink)"></span><span id="ckr" style="color:var(--red);position:absolute;opacity:0"></span>
+</main>
+
+<style>
+.why{background:var(--soft);border-block:1.5px solid var(--ink)}
+.why .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(20px,4vw,48px)}
+.why h2{font-size:22px;margin-bottom:8px}
+.why p{margin:0}
+</style>
+<section class="band why"><div class="wrap">
+ <div><h2>Por que rebater π′</h2><p>A épura junta as duas projeções numa folha só. Fixa-se π″ e gira-se π′ em torno da LT: a parte anterior de π′ desce e a posterior sobe. Por isso, no 1º diedro, A″ fica acima da LT e A′ abaixo, na mesma linha de chamada.</p></div>
+ <div><h2>Acumulação</h2><p>Um plano perpendicular a um plano de projeção (plano projetante) se projeta nele como uma reta: o seu traço. É isso que permite achar, direto no traço, a projeção de tudo o que está no plano de topo ou no plano vertical.</p></div>
+ <div><h2>Na prova</h2><p>Os sólidos assentados em plano de topo ou vertical partem dessa ideia: a base aparece no traço numa das projeções e em verdadeira grandeza só depois do rebatimento do plano (ponto rebatido A0).</p></div>
+</div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
+<script>
+{
+const box=document.getElementById('box');
+if(!window.THREE){document.getElementById('ld').textContent='Não foi possível carregar a biblioteca 3D.';}
+else{
+document.getElementById('ld').remove();
+const T=THREE,S=0.1;
+const V=(x,y,z)=>new T.Vector3(x*S,z*S,y*S); // GD (x,afast,cota) -> three
+const scene=new T.Scene();
+const cam=new T.PerspectiveCamera(40,1,0.1,200);
+const HOME=new T.Vector3(15,10,20),FRONT=new T.Vector3(0,0,23);
+cam.position.copy(HOME);
+const rd=new T.WebGLRenderer({antialias:true,alpha:true});
+rd.setPixelRatio(Math.min(devicePixelRatio,2));
+box.appendChild(rd.domElement);
+const lr=new T.CSS2DRenderer();
+lr.domElement.style.cssText='position:absolute;top:0;left:0;pointer-events:none';
+box.appendChild(lr.domElement);
+const ctl=new T.OrbitControls(cam,rd.domElement);
+ctl.enableDamping=true;ctl.target.set(0,0,0);
+scene.add(new T.AmbientLight(0xffffff,.65));
+const dl=new T.DirectionalLight(0xffffff,.6);dl.position.set(-4,10,8);scene.add(dl);
+const ckI=document.getElementById('ck'),ckR=document.getElementById('ckr');
+const col=()=>({ink:new T.Color(getComputedStyle(ckI).color),red:new T.Color(getComputedStyle(ckR).color)});
+let C=col();
+const mats=[];
+const M=(kind,o)=>{const m=kind==='line'?new T.LineBasicMaterial(o):kind==='lam'?new T.MeshLambertMaterial(o):new T.MeshBasicMaterial(o);mats.push([m,o.role]);return m;};
+function recolor(){C=col();mats.forEach(([m,r])=>{if(r==='ink')m.color.copy(C.ink);if(r==='red')m.color.copy(C.red);if(r==='h')m.color.set('#4fb3e8');if(r==='v')m.color.copy(C.ink);});}
+function lab(t,p,cls,parent){const d=document.createElement('div');d.className='lb '+(cls||'');d.textContent=t;const o=new T.CSS2DObject(d);o.position.copy(p);(parent||scene).add(o);return o;}
+function rod(a,b,r,role,parent,op){const d=new T.Vector3().subVectors(b,a),L=d.length();const g=new T.CylinderGeometry(r,r,L,8);const m=new T.Mesh(g,M('basic',{role,transparent:op<1,opacity:op??1}));m.position.copy(a).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize());(parent||scene).add(m);return m;}
+function dot(p,role,parent,r){const m=new T.Mesh(new T.SphereGeometry(r||.13,16,12),M('basic',{role}));m.position.copy(p);(parent||scene).add(m);return m;}
+function plane(w,h,role,op){const m=new T.Mesh(new T.PlaneGeometry(w,h),M('basic',{role,transparent:true,opacity:op,side:T.DoubleSide,depthWrite:false}));const e=new T.LineSegments(new T.EdgesGeometry(m.geometry),M('line',{role:'ink',transparent:true,opacity:.35}));m.add(e);return m;}
+// planos de projeção
+const XW=16,DW=14;
+const pV=plane(XW,DW,'v',.07);scene.add(pV);
+const pH=new T.Group();scene.add(pH);
+const pHm=plane(XW,DW,'h',.16);pHm.rotation.x=-Math.PI/2;pH.add(pHm);
+rod(new T.Vector3(-8.6,0,0),new T.Vector3(8.6,0,0),.035,'ink');
+lab('LT',new T.Vector3(8.9,0,0),'');
+lab('π″',new T.Vector3(-7.4,6.4,0),'m');
+lab('π′',new T.Vector3(-7.4,0,6.4),'m',pH);
+const dlab=[['1º diedro',-6,3,3],['2º diedro',-6,3,-3],['3º diedro',-6,-3,-3],['4º diedro',-6,-3,3]].map(([t,x,y,z])=>lab(t,new T.Vector3(x,y,z),'m'));
+// grupos de conteúdo
+const G={pt:new T.Group(),topo:new T.Group(),vert:new T.Group()};
+const GH={pt:new T.Group(),topo:new T.Group(),vert:new T.Group()}; // partes em pi' (giram)
+const GS={pt:new T.Group(),topo:new T.Group(),vert:new T.Group()}; // so no espaco
+const GE={pt:new T.Group(),topo:new T.Group(),vert:new T.Group()}; // so na epura
+const PV=new T.Group();
+for(const k in G){scene.add(G[k]);pH.add(GH[k]);G[k].add(GS[k]);G[k].add(GE[k]);}
+G.pt.add(PV);
+// ---- ponto
+const PX=20;let py=30,pz=40;
+function buildPoint(){
+ [GS.pt,GH.pt,GE.pt,PV].forEach(g=>{while(g.children.length){const c=g.children.pop();c.traverse(o=>{if(o.element)o.element.remove();});}});
+ const A=V(PX,py,pz),A1=V(PX,py,0),A2=V(PX,0,pz),Ax=V(PX,0,0);
+ dot(A,'red',GS.pt,.17);lab('A',A.clone().add(new T.Vector3(.35,.35,0)),'r',GS.pt);
+ if(pz!==0)rod(A,A1,.02,'red',GS.pt,.55);
+ if(py!==0)rod(A,A2,.02,'red',GS.pt,.55);
+ rod(A1,Ax,.015,'ink',GS.pt,.4);rod(A2,Ax,.015,'ink',GS.pt,.4);
+ dot(A2,'ink',PV);lab('A″',A2.clone().add(new T.Vector3(.35,.3,0)),'',PV);
+ const a1=new T.Vector3(PX*S,0,py*S);dot(a1,'ink',GH.pt);lab('A′',a1.clone().add(new T.Vector3(.35,0,.3)),'',GH.pt);
+ // linha de chamada na epura: A' rebatido em (x,-y,0)
+ const e1=new T.Vector3(PX*S,-py*S,0);
+ if(Math.abs(e1.y-A2.y)>1e-6)rod(e1,A2,.02,'red',GE.pt,.8);
+ if(Math.abs(pz)>0)lab(`cota ${pz}`,new T.Vector3(PX*S+.9,pz*S/2,0),'m',GE.pt);
+ if(Math.abs(py)>0)lab(`afast. ${py}`,new T.Vector3(PX*S+.9,-py*S/2,0),'m',GE.pt);
+ const d=py>0&&pz>0?'1º diedro':py<0&&pz>0?'2º diedro':py<0&&pz<0?'3º diedro':py>0&&pz<0?'4º diedro':(py===0&&pz===0?'na LT':py===0?'em π″':'em π′');
+ document.getElementById('coord').innerHTML=`A(${PX}, ${py}, ${pz}) · <span>${d}</span>`;
+ document.getElementById('yv').textContent=py+' mm';document.getElementById('zv').textContent=pz+' mm';
+ GE.pt.visible=epura>.99;
+}
+// ---- solidos
+const c60=Math.cos(Math.PI/3),s60=Math.sin(Math.PI/3);
+const add=(...v)=>v.reduce((a,b)=>a.map((x,i)=>x+b[i]));
+const mul=(v,k)=>v.map(x=>x*k);
+function solid(key,P,faces,edges){
+ const g=new T.BufferGeometry(),pos=[];
+ faces.forEach(f=>{for(let i=1;i<f.length-1;i++)[f[0],f[i],f[i+1]].forEach(k=>{const v=V(...P[k]);pos.push(v.x,v.y,v.z);});});
+ g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.computeVertexNormals();
+ const m=new T.Mesh(g,M('lam',{role:'red',transparent:true,opacity:.55,side:T.DoubleSide,depthWrite:false}));GS[key].add(m);
+ const seg=[],sv=[],sh=[];
+ edges.forEach(([a,b])=>{const A=V(...P[a]),B=V(...P[b]);seg.push(A,B);sv.push(V(P[a][0],0,P[a][2]),V(P[b][0],0,P[b][2]));sh.push(new T.Vector3(P[a][0]*S,0,P[a][1]*S),new T.Vector3(P[b][0]*S,0,P[b][1]*S));});
+ GS[key].add(new T.LineSegments(new T.BufferGeometry().setFromPoints(seg),M('line',{role:'red'})));
+ G[key].add(new T.LineSegments(new T.BufferGeometry().setFromPoints(sv),M('line',{role:'ink'})));
+ GH[key].add(new T.LineSegments(new T.BufferGeometry().setFromPoints(sh),M('line',{role:'ink'})));
+}
+function quad(key,pts,name,lp){
+ const g=new T.BufferGeometry().setFromPoints([0,1,2,0,2,3].map(i=>V(...pts[i])));g.computeVertexNormals();
+ GS[key].add(new T.Mesh(g,M('basic',{role:'ink',transparent:true,opacity:.08,side:T.DoubleSide,depthWrite:false})));
+ GS[key].add(new T.LineLoop(new T.BufferGeometry().setFromPoints(pts.map(p=>V(...p))),M('line',{role:'ink',transparent:true,opacity:.5})));
+ lab(name,V(...lp),'',GS[key]);
+}
+{ // plano de topo alfa, 60 graus com pi'
+ const X0=-30,d2=[c60,0,s60],d1=[0,1,0],n=[-s60,0,c60],L0=[X0,0,0];
+ quad('topo',[add(L0,mul(d2,-25),mul(d1,-65)),add(L0,mul(d2,-25),mul(d1,65)),add(L0,mul(d2,80),mul(d1,65)),add(L0,mul(d2,80),mul(d1,-65))],'α',add(L0,mul(d2,78),mul(d1,-60)));
+ rod(V(...add(L0,mul(d2,-15))),V(...add(L0,mul(d2,82))),.03,'ink',G.topo);lab('απ″',V(...add(L0,mul(d2,86))),'',G.topo);
+ rod(new T.Vector3(X0*S,0,-2),new T.Vector3(X0*S,0,6.8),.03,'ink',GH.topo);lab('απ′',new T.Vector3(X0*S+.3,0,7.1),'',GH.topo);
+ const O=add(L0,mul(d2,40),mul(d1,30));
+ const P={A:add(O,mul(d2,-20),mul(d1,-20)),B:add(O,mul(d2,20),mul(d1,-20)),C:add(O,mul(d2,20),mul(d1,20)),D:add(O,mul(d2,-20),mul(d1,20)),V:add(O,mul(n,50))};
+ solid('topo',P,[['A','B','C','D'],['V','A','B'],['V','B','C'],['V','C','D'],['V','D','A']],[['A','B'],['B','C'],['C','D'],['D','A'],['V','A'],['V','B'],['V','C'],['V','D']]);
+}
+{ // plano vertical beta, 60 graus com pi''
+ const X1=-30,e=[c60,s60,0],w=[0,0,1],n=[-s60,c60,0],L1=[X1,0,0];
+ quad('vert',[add(L1,mul(e,-20),mul(w,-35)),add(L1,mul(e,80),mul(w,-35)),add(L1,mul(e,80),mul(w,68)),add(L1,mul(e,-20),mul(w,68))],'β',add(L1,mul(e,78),mul(w,64)));
+ rod(new T.Vector3(X1*S,-2,0),new T.Vector3(X1*S,6.8,0),.03,'ink',G.vert);lab('βπ″',new T.Vector3(X1*S+.3,7.1,0),'',G.vert);
+ const a=add(L1,mul(e,-8)),b=add(L1,mul(e,80));
+ rod(new T.Vector3(a[0]*S,0,a[1]*S),new T.Vector3(b[0]*S,0,b[1]*S),.03,'ink',GH.vert);lab('βπ′',new T.Vector3(b[0]*S+.3,0,b[1]*S+.3),'',GH.vert);
+ const O=add(L1,mul(e,40),mul(w,30)),h=30;
+ const B0={A:add(O,mul(e,-20),mul(w,-20)),B:add(O,mul(e,20),mul(w,-20)),C:add(O,mul(e,20),mul(w,20)),D:add(O,mul(e,-20),mul(w,20))};
+ const P={...B0};['A','B','C','D'].forEach((k,i)=>P['EFGH'[i]]=add(B0[k],mul(n,h)));
+ solid('vert',P,[['A','B','C','D'],['E','F','G','H'],['A','B','F','E'],['B','C','G','F'],['C','D','H','G'],['D','A','E','H']],[['A','B'],['B','C'],['C','D'],['D','A'],['E','F'],['F','G'],['G','H'],['H','E'],['A','E'],['B','F'],['C','G'],['D','H']]);
+}
+// ---- modos
+const INFO={
+ pt:['Ponto e projeções','O ponto A se projeta ortogonalmente em π′ (A′, projeção horizontal) e em π″ (A″, projeção vertical). A cota é a distância de A até π′ e o afastamento, a distância de A até π″. Mude os valores para passar pelos quatro diedros.'],
+ topo:['Plano de topo','O plano α é perpendicular a π″ e forma 60° com π′. Por isso tudo o que está em α se projeta em π″ sobre o traço απ″: a base da pirâmide vira um segmento na projeção vertical. O traço απ′ é perpendicular à LT.'],
+ vert:['Plano vertical','O plano β é perpendicular a π′ e forma 60° com π″. Tudo o que está em β se projeta em π′ sobre o traço βπ′: a base do prisma vira um segmento na projeção horizontal. O traço βπ″ é perpendicular à LT.']
+};
+let mode='pt',epura=0,goal=0;
+function setMode(m){mode=m;for(const k in G){G[k].visible=k===m;GH[k].visible=k===m;}
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ document.getElementById('ttl').textContent=INFO[m][0];document.getElementById('txt').textContent=INFO[m][1];
+ document.getElementById('ptc').hidden=m!=='pt';}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+const yy=document.getElementById('yy'),zz=document.getElementById('zz');
+yy.addEventListener('input',()=>{py=+yy.value;buildPoint();});
+zz.addEventListener('input',()=>{pz=+zz.value;buildPoint();});
+// ---- epura
+const ep=document.getElementById('ep');let camFrom=new T.Vector3(),camTo=new T.Vector3(),tFrom=new T.Vector3(),camT=1;
+function flyTo(p){camFrom.copy(cam.position);camTo.copy(p);tFrom.copy(ctl.target);camT=0;}
+ep.addEventListener('click',()=>{goal=goal?0:1;ep.textContent=goal?'Voltar ao espaço':'Formar a épura';flyTo(goal?FRONT:HOME);});
+document.getElementById('vw').addEventListener('click',()=>flyTo(goal?FRONT:HOME));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){const w=box.clientWidth,h=box.clientHeight;rd.setSize(w,h);lr.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();}
+const ro=new ResizeObserver(size);ro.observe(box);size();
+const mo=new MutationObserver(recolor);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',recolor);
+recolor();buildPoint();setMode('pt');
+let last=performance.now();
+function loop(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(epura!==goal){epura=reduce?goal:Math.max(0,Math.min(1,epura+(goal?1:-1)*dt/1.6));}
+ const e=epura<.5?2*epura*epura:1-(-2*epura+2)**2/2;
+ pH.rotation.x=e*Math.PI/2;
+ for(const k in GS){GS[k].visible=epura<.02;GE[k].visible=epura>.99;}
+ dlab.forEach(l=>l.visible=epura<.02);
+ if(camT<1){camT=reduce?1:Math.min(1,camT+dt/1.4);const c=camT<.5?2*camT*camT:1-(-2*camT+2)**2/2;cam.position.lerpVectors(camFrom,camTo,c);ctl.target.lerpVectors(tFrom,new T.Vector3(0,0,0),c);}
+ ctl.update();rd.render(scene,cam);lr.render(scene,cam);
+ scene.traverse(o=>{if(o.isCSS2DObject){let p=o,v=true;while(p){if(!p.visible){v=false;break;}p=p.parent;}if(!v)o.element.style.display='none';}});
+ requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>

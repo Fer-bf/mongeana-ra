@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projeção mongeana em RA</title>
+<title>Geometria em RA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
@@ -14,52 +14,51 @@ body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Archivo,system-ui,s
 header{border-top:10px solid var(--ink);padding:20px max(5vw,16px) 8px}
 .brand{font-weight:800;font-size:18px}.brand span{color:var(--mute);font-weight:500;margin-left:6px}
 h1{font-size:clamp(30px,6vw,48px);font-weight:800;font-stretch:112%;line-height:1.05;margin:14px 0 6px}
-p.sub{margin:0;color:var(--mute);max-width:56ch}
+p.sub{margin:0;color:var(--mute);max-width:60ch}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;padding:16px max(5vw,16px) 12px}
-.tabs button{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:700 16px Archivo,sans-serif;cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tabs button{min-height:44px;padding:4px 14px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:700 15px Archivo,sans-serif;cursor:pointer;text-align:left;line-height:1.2}
+.tabs button small{display:block;font-weight:600;color:var(--mute);font-size:12px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}.tabs button[aria-pressed=true] small{color:#c9ced4}
 main{padding:0 max(5vw,16px) 32px}
-model-viewer{width:100%;height:min(68vh,620px);background:var(--soft);border:1.5px solid var(--ink);--poster-color:transparent}
-.hs{background:rgba(255,255,255,.85);border:0;border-radius:4px;padding:1px 6px;font:700 14px Archivo,sans-serif;color:var(--ink);pointer-events:none;white-space:nowrap}
-.hs.r{color:var(--red)}
+model-viewer{width:100%;height:min(66vh,620px);background:var(--soft);border:1.5px solid var(--ink)}
+.hs{background:rgba(255,255,255,.88);border:0;border-radius:4px;padding:1px 6px;font:700 14px Archivo,sans-serif;color:var(--ink);pointer-events:none;white-space:nowrap}
 #ar{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);min-height:48px;padding:0 22px;border:0;background:var(--red);color:#fff;font:700 17px Archivo,sans-serif;border-radius:999px}
-#txt{font-size:17px;max-width:62ch;margin:16px 0 8px}
-.small{font-size:14px;color:var(--mute);max-width:70ch}
+h2{font-size:26px;font-weight:800;font-stretch:112%;margin:18px 0 4px}
+#txt{font-size:17px;max-width:64ch;margin:6px 0 10px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700}
+.links a.p{background:var(--red);border-color:var(--red);color:#fff}
+.small{font-size:14px;color:var(--mute);max-width:72ch}
 </style>
 </head>
 <body>
-<header><div class="brand">Traço a traço<span>projeção mongeana em realidade aumentada</span></div>
-<h1>Projeção mongeana em RA</h1>
-<p class="sub">Gire a maquete com o dedo. No celular, toque em "Ver no seu espaço" e aponte para a mesa.</p></header>
-<div class="tabs" role="group" aria-label="Modelo">
-<button type="button" data-m="ponto" aria-pressed="true">Ponto</button>
-<button type="button" data-m="topo" aria-pressed="false">Plano de topo</button>
-<button type="button" data-m="vertical" aria-pressed="false">Plano vertical</button>
-</div>
+<header><div class="brand">Traço a traço<span>geometria descritiva e desenho geométrico em realidade aumentada</span></div>
+<h1>Geometria em RA</h1>
+<p class="sub">Escolha o modelo, gire com o dedo e, no celular, toque em "Ver no seu espaço" para colocá-lo sobre a mesa.</p></header>
+<div class="tabs" role="group" aria-label="Modelos" id="tabs"></div>
 <main>
-<model-viewer id="mv" src="ponto.glb" alt="Maquete 3D da projeção mongeana" camera-controls touch-action="pan-y" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" shadow-intensity="0.6" camera-orbit="35deg 70deg auto" exposure="1.1">
+<model-viewer id="mv" alt="Modelo 3D de geometria descritiva" camera-controls touch-action="pan-y" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" shadow-intensity="0.6" camera-orbit="35deg 70deg auto" exposure="1.1">
 <button slot="ar-button" id="ar">Ver no seu espaço</button>
 </model-viewer>
+<h2 id="ttl"></h2>
 <p id="txt"></p>
-<p class="small">Notação da apostila de Geometria Descritiva do DEGRAF/UFPR: π′ plano horizontal, π″ plano vertical, A′ projeção horizontal, A″ projeção vertical. No iPhone, a RA abre no Quick Look e os rótulos não aparecem dentro dela.</p>
+<div class="links"><a id="tut" class="p" href="#">Tutorial passo a passo</a><a href="cena3d.html">Sistema mongeano em 3D</a></div>
+<p class="small">Notação da apostila de Geometria Descritiva do DEGRAF/UFPR: π′ plano horizontal, π″ plano vertical, A′ projeção horizontal, A″ projeção vertical. Medidas em mm. No iPhone, a RA abre no Quick Look e os rótulos aparecem só na vista 3D.</p>
 </main>
 <script>
-const FILES={ponto:'ponto.glb',topo:'topo_piramide.glb',vertical:'vertical_prisma.glb'};
-const HOT={"ponto": {"A": [0.0575, 0.11, 0.075], "A′": [0.06, 0.0, 0.075], "A″": [0.06, 0.11, 0.0], "π′": [-0.175, 0.0, 0.15], "π″": [-0.175, 0.155, 0.0], "LT": [0.22, 0.0, 0.0], "1º diedro": [-0.1375, 0.0875, 0.0875], "2º diedro": [-0.1375, 0.0875, -0.0875], "3º diedro": [-0.1375, -0.0875, -0.0875], "4º diedro": [-0.1375, -0.0875, 0.0875]}, "topo": {"α": [0.0225, 0.1689, -0.155], "απ″": [0.0325, 0.1862, 0.0], "απ′": [-0.0675, 0.0, 0.175], "V": [-0.1433, 0.1566, 0.075], "LT": [0.22, 0.0, 0.0], "π′": [-0.175, 0.0, 0.15], "π″": [0.15, 0.155, 0.0]}, "vertical": {"β": [0.0225, 0.16, 0.1689], "βπ″": [-0.0675, 0.1775, 0.0], "βπ′": [0.03, 0.0, 0.1819], "LT": [0.22, 0.0, 0.0], "π′": [0.15, 0.0, -0.15], "π″": [0.15, 0.155, 0.0]}};
-const TXT={
-ponto:'O ponto A(20, 30, 40) está no 1º diedro. A′ é a sua projeção em π′ (horizontal) e A″ em π″ (vertical). A cota é a distância de A até π′; o afastamento, a distância até π″.',
-topo:'O plano de topo α é perpendicular a π″ e forma 60° com π′. Tudo o que está em α se projeta em π″ sobre o traço απ″: é a acumulação. A pirâmide tem a base em α.',
-vertical:'O plano vertical β é perpendicular a π′ e forma 60° com π″. Tudo o que está em β se projeta em π′ sobre o traço βπ′. O prisma tem a base em β.'};
-const mv=document.getElementById('mv'),txt=document.getElementById('txt');
+const D={"retificacao": {"aula": "Aula 1", "nome": "Retificação", "src": "modelos/retificacao.glb", "tut": "tutorial-retificacao.html", "txt": "Uma volta completa do disco de diâmetro d = 40 mm percorre C = πd ≈ 125,7 mm. As marcas mostram o processo de Arquimedes: três diâmetros mais um sétimo do diâmetro (3d + d/7 ≈ 125,7 mm).", "hot": {"disco d = 40": [-0.1, 0.115, 0.0], "início": [-0.1, 0.0, 0.03], "3d": [0.2, 0.01, 0.025], "+ d/7": [0.2143, 0.01, -0.035], "C = πd ≈ 125,7": [0.0571, 0.02, 0.0], "uma volta": [0.2142, 0.115, 0.0]}}, "topo": {"aula": "Aula 2", "nome": "Pirâmide em plano de topo", "src": "modelos/topo_piramide.glb", "tut": "tutorial-topo.html", "txt": "O plano de topo α é perpendicular a π″ e forma 60° com π′. Tudo o que está em α se projeta em π″ sobre o traço απ″ (acumulação). A pirâmide tem a base em α.", "hot": {"α": [0.0225, 0.1689, -0.155], "απ″": [0.0325, 0.1862, 0.0], "απ′": [-0.0675, 0.0, 0.175], "V": [-0.1433, 0.1566, 0.075], "LT": [0.22, 0.0, 0.0], "π′": [-0.175, 0.0, 0.15], "π″": [0.15, 0.155, 0.0]}}, "topo-secao": {"aula": "Aula 2", "nome": "Seção por plano de topo", "src": "modelos/secao_topo.glb", "tut": "tutorial-topo.html#secao", "txt": "A pirâmide tem a base em π′ e é cortada pelo plano de topo γ, a 30° com π′. A seção, em vermelho escuro, aparece acumulada sobre γπ″ na projeção vertical.", "hot": {"γ": [0.2237, 0.1075, -0.15], "γπ″": [0.2367, 0.115, 0.0], "γπ′": [0.045, 0.0, 0.175], "V": [0.1075, 0.16, 0.075], "seção": [0.1468, 0.0645, 0.075], "LT": [0.22, 0.0, 0.0], "π′": [-0.175, 0.0, 0.15], "π″": [-0.175, 0.155, 0.0]}}, "vertical": {"aula": "Aula 3", "nome": "Prisma em plano vertical", "src": "modelos/vertical_prisma.glb", "tut": "tutorial-vertical.html", "txt": "O plano vertical β é perpendicular a π′ e forma 60° com π″. Tudo o que está em β se projeta em π′ sobre o traço βπ′. O prisma tem a base em β.", "hot": {"β": [0.0225, 0.16, 0.1689], "βπ″": [-0.0675, 0.1775, 0.0], "βπ′": [0.03, 0.0, 0.1819], "LT": [0.22, 0.0, 0.0], "π′": [0.15, 0.0, -0.15], "π″": [0.15, 0.155, 0.0]}}, "vertical-secao": {"aula": "Aula 3", "nome": "Seção por plano vertical", "src": "modelos/secao_vertical.glb", "tut": "tutorial-vertical.html#secao", "txt": "O prisma tem a base em π′ e é cortado pelo plano vertical θ, a 30° com π″. A seção é um retângulo e aparece acumulada sobre θπ′ na projeção horizontal.", "hot": {"θ": [0.1982, 0.16, 0.1], "θπ′": [0.2112, 0.0, 0.1075], "θπ″": [0.0325, 0.1775, 0.0], "seção": [0.12, 0.14, 0.0548], "LT": [0.22, 0.0, 0.0], "π′": [-0.175, 0.0, 0.15], "π″": [-0.175, 0.155, 0.0]}}, "plano-cotado": {"aula": "Aula 4", "nome": "Plano em projeção cotada", "src": "modelos/plano_cotado.glb", "tut": "tutorial-plano-cotado.html", "txt": "O plano inclinado tem horizontais (h1 a h6) a cada 10 mm de cota, espaçadas de 15 mm: esse é o intervalo. A reta de declive, em vermelho, é perpendicular às horizontais; projetada e graduada, vira a escala de declive.", "hot": {"h1": [-0.015, 0.025, 0.0375], "h2": [-0.015, 0.05, 0.075], "h3": [-0.015, 0.075, 0.1125], "h4": [-0.015, 0.1, 0.15], "h5": [-0.015, 0.125, 0.1875], "h6": [-0.015, 0.15, 0.225], "reta de declive": [0.115, 0.11, 0.15], "escala de declive": [0.175, 0.0, 0.2375], "plano de referência (cota 0)": [0.25, 0.0, -0.02], "α": [0.125, 0.015, 0.015]}}, "reta-cotada": {"aula": "Aula 5", "nome": "Reta em projeção cotada", "src": "modelos/reta_cotada.glb", "tut": "tutorial-reta-cotada.html", "txt": "A reta passa por A, de cota 1,5, e B, de cota 5,5. Os pontos de cota inteira (2 a 5) se projetam no plano de referência espaçados de 15 mm: o intervalo. Em t ela fura o plano de cota 0.", "hot": {"A (1,5)": [-0.01, 0.05, 0.05], "B (5,5)": [0.155, 0.15, 0.05], "a": [0.0, 0.0, 0.065], "b": [0.15, 0.0, 0.065], "t (0)": [-0.06, 0.0, 0.065], "2": [0.0187, 0.0, 0.07], "3": [0.0563, 0.0, 0.07], "4": [0.0938, 0.0, 0.07], "5": [0.1313, 0.0, 0.07], "α": [-0.035, 0.0075, 0.05], "i = 15": [0.0375, 0.0, 0.085]}}, "ponto": {"aula": "Base", "nome": "Ponto e diedros", "src": "modelos/ponto.glb", "tut": "cena3d.html", "txt": "O ponto A(20, 30, 40) está no 1º diedro. A′ é a sua projeção em π′ (horizontal) e A″ em π″ (vertical).", "hot": {"A": [0.0575, 0.11, 0.075], "A′": [0.06, 0.0, 0.075], "A″": [0.06, 0.11, 0.0], "π′": [-0.175, 0.0, 0.15], "π″": [-0.175, 0.155, 0.0], "LT": [0.22, 0.0, 0.0], "1º diedro": [-0.1375, 0.0875, 0.0875], "2º diedro": [-0.1375, 0.0875, -0.0875], "3º diedro": [-0.1375, -0.0875, -0.0875], "4º diedro": [-0.1375, -0.0875, 0.0875]}}};
+const mv=document.getElementById('mv'),tabs=document.getElementById('tabs');
+tabs.innerHTML=Object.entries(D).map(([k,v])=>`<button type="button" data-m="${k}" aria-pressed="false"><small>${v.aula}</small>${v.nome}</button>`).join('');
 function show(m){
- mv.src=FILES[m];txt.textContent=TXT[m];
+ const v=D[m];mv.src=v.src;
+ document.getElementById('ttl').textContent=v.aula+' · '+v.nome;document.getElementById('txt').textContent=v.txt;document.getElementById('tut').href=v.tut;
  mv.querySelectorAll('.hs').forEach(h=>h.remove());
- Object.entries(HOT[m]).forEach(([k,p],i)=>{const b=document.createElement('div');b.className='hs'+(k==='A'||k==='V'?' r':'');b.slot='hotspot-'+i;b.dataset.position=p.join(' ');b.textContent=k;mv.appendChild(b);});
- document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ Object.entries(v.hot).forEach(([k,p],i)=>{const b=document.createElement('div');b.className='hs';b.slot='hotspot-'+i;b.dataset.position=p.join(' ');b.textContent=k;mv.appendChild(b);});
+ tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
  history.replaceState(null,'','#'+m);
 }
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.m)));
-show(FILES[location.hash.slice(1)]?location.hash.slice(1):'ponto');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.m);});
+const h=location.hash.slice(1);show(D[h]?h:'retificacao');
 </script>
 </body>
 </html>

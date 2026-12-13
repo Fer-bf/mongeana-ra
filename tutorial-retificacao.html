@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retificação de circunferências</title>
+<meta name="claude:search" content="Plataforma de tutoriais interativos de desenho geométrico sobre retificação de circunferências e de arcos, com os processos de Kochansky, de Arquimedes e do arco de até 90 graus passo a passo. A pessoa escolhe o tutorial, avança e volta pelos passos e vê cada traço novo ser desenhado em vermelho sobre papel quadriculado. Cada tutorial tem uma calculadora do erro do método e a explicação de por que a construção funciona. Lembra uma prancha de geometria descritiva animada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#14181d,#ecedef);--mute:light-dark(#5b636c,#a3aab2);--line:light-dark(#d9dde2,#2c3138);--grid:light-dark(#eef1f4,#1a1e23);--red:light-dark(#e4002b,#ff4d5e);--soft:light-dark(#f4f5f7,#1b1f24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;font-stretch:112%;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-top:10px solid var(--ink);padding-bottom:0}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-stretch:112%;font-size:20px}
+.brand span{color:var(--mute);font-weight:500;font-stretch:100%;font-size:15px;margin-left:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+</style>
+<div class="band top">
+ <div class="wrap">
+  <div class="brand">Traço a traço<span>tutoriais de desenho geométrico</span></div>
+  <nav class="tabs" aria-label="Tutoriais">
+   <a href="#kochansky">Kochansky</a>
+   <a href="#arquimedes">Arquimedes</a>
+   <a href="#arcos">Arcos</a>
+  </nav>
+ </div>
+</div>
+
+<style>
+.head .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,52px)}
+.kick{color:var(--mute);margin:0 0 6px}
+p.sub{max-width:52ch;margin:0;color:var(--mute)}
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:stretch}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;border:1.5px solid var(--ink);background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;position:relative;padding-bottom:28px}
+figure svg{display:block;width:100%;height:auto}
+svg .g{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round}
+svg .thin{stroke-width:.9;stroke-dasharray:5 4}
+svg text{fill:var(--ink);font:600 12px Archivo,sans-serif;stroke:none}
+svg .pt{fill:var(--ink);stroke:none}
+svg [data-s]{transition:opacity .3s}
+svg .hide{opacity:0}
+svg .old{opacity:.42}
+svg .now .g{stroke:var(--red);stroke-width:2.2}
+svg .now .g.thin{stroke-width:1.2}
+svg .now text{fill:var(--red)}
+svg .now .pt{fill:var(--red)}
+svg .now .g{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s ease-out .1s forwards}
+svg .now .g.thin{stroke-dasharray:5 4;stroke-dashoffset:0;animation:pop .6s ease-out both}
+svg .now .pt,svg .now text{animation:pop .4s ease-out .6s both}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0}}
+figcaption{position:absolute;left:12px;bottom:6px;font-size:13px;color:var(--mute)}
+.panel{display:flex;flex-direction:column;gap:18px}
+.count{display:flex;align-items:baseline;gap:10px}
+.count b{font-size:clamp(56px,8vw,88px);font-weight:800;font-stretch:112%;line-height:.9;color:var(--red)}
+.count span{color:var(--mute)}
+.ttl{font-size:clamp(22px,2.6vw,28px)}
+.txt{margin:0;font-size:17px;max-width:46ch;min-height:6.2em}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dots button{width:44px;height:44px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:700}
+.dots button[aria-current=step]{background:var(--ink);color:var(--bg)}
+.dots button.done{background:var(--soft)}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.nav button{min-height:48px;padding:0 20px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:700}
+.nav .nx{background:var(--red);border-color:var(--red);color:#fff;flex:1}
+.nav button:disabled{opacity:.35;cursor:default}
+.hint{font-size:13px;color:var(--mute);margin:0}
+.why{background:var(--soft);border-block:1.5px solid var(--ink)}
+.why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:820px){.why .wrap{grid-template-columns:minmax(0,1fr)}}
+h2.sec{font-size:clamp(26px,3.4vw,38px);margin-bottom:14px}
+.why p{max-width:62ch}
+.calc label{display:block;font-weight:700;margin-bottom:6px}
+.calc .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.calc input[type=range]{flex:1;accent-color:var(--red);height:44px}
+.calc input[type=number]{width:96px;font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;border-top:3px solid var(--ink)}
+.res div{padding:12px 12px 0 0}
+.res b{display:block;font-size:clamp(22px,3vw,34px);font-weight:800;font-stretch:112%;line-height:1.1}
+.res .err b{color:var(--red)}
+.res span{font-size:13px;color:var(--mute)}
+.eq{font-variant-numeric:tabular-nums;line-height:1.9}
+.eq strong{color:var(--red)}
+article[hidden]{display:none}
+</style>
+
+<!-- KOCHANSKY -->
+<article id="kochansky" data-k="koch">
+ <header class="band head" style="padding-bottom:20px">
+  <div class="wrap">
+   <div>
+    <p class="kick">Retificação da circunferência</p>
+    <h1>Processo de Kochansky</h1>
+   </div>
+   <p class="sub">Uma construção com régua e compasso que transforma a meia circunferência em um segmento de reta, com erro menor que a ponta do grafite.</p>
+  </div>
+ </header>
+ <section class="band" style="padding-top:8px">
+  <div class="wrap stage">
+   <figure>
+    <svg viewBox="-300 -195 460 335" role="img" aria-label="Construção de Kochansky">
+     <g data-s="1">
+      <circle class="g" cx="0" cy="0" r="100" pathLength="1"/>
+      <circle class="pt" cx="0" cy="0" r="3"/>
+      <text x="8" y="16">O</text>
+      <line class="g thin" x1="0" y1="0" x2="70.7" y2="70.7"/>
+      <text x="40" y="30">r</text>
+     </g>
+     <g data-s="2">
+      <line class="g" x1="0" y1="-100" x2="0" y2="100" pathLength="1"/>
+      <circle class="pt" cx="0" cy="-100" r="3"/><circle class="pt" cx="0" cy="100" r="3"/>
+      <text x="-16" y="-108">A</text><text x="-5" y="122">B</text>
+     </g>
+     <g data-s="3">
+      <line class="g" x1="140" y1="-100" x2="-290" y2="-100" pathLength="1"/>
+      <text x="128" y="-108">t</text>
+     </g>
+     <g data-s="4">
+      <path class="g" d="M -17.4 -1.5 A 100 100 0 0 0 94 -65.8" pathLength="1"/>
+      <circle class="pt" cx="86.6" cy="-50" r="3"/>
+      <text x="96" y="-46">E</text>
+     </g>
+     <g data-s="5">
+      <path class="g" d="M 76.6 -164.3 A 100 100 0 0 1 94 -134.2" pathLength="1"/>
+      <path class="g" d="M 69.2 -148.5 A 100 100 0 0 1 104 -148.5" pathLength="1"/>
+      <circle class="pt" cx="86.6" cy="-150" r="3"/>
+      <text x="96" y="-158">F</text>
+     </g>
+     <g data-s="6">
+      <line class="g" x1="0" y1="0" x2="86.6" y2="-150" pathLength="1"/>
+      <path class="g" d="M 0 -32 A 32 32 0 0 1 16 -27.7" pathLength="1"/>
+      <text x="4" y="-40">30°</text>
+      <circle class="pt" cx="57.7" cy="-100" r="3.4"/>
+      <text x="62" y="-86">C</text>
+     </g>
+     <g data-s="7">
+      <path class="g" d="M -40.8 -86 A 100 100 0 0 1 -40.8 -114" pathLength="1"/>
+      <path class="g" d="M -140.8 -86 A 100 100 0 0 1 -140.8 -114" pathLength="1"/>
+      <path class="g" d="M -240.8 -86 A 100 100 0 0 1 -240.8 -114" pathLength="1"/>
+      <circle class="pt" cx="-42.3" cy="-100" r="3"/><circle class="pt" cx="-142.3" cy="-100" r="3"/><circle class="pt" cx="-242.3" cy="-100" r="3.4"/>
+      <text x="-48" y="-124">1</text><text x="-148" y="-124">2</text><text x="-250" y="-124">D</text>
+      <text x="-100" y="-80">r</text><text x="-200" y="-80">r</text><text x="0" y="-80">r</text>
+     </g>
+     <g data-s="8">
+      <line class="g" x1="-242.3" y1="-100" x2="0" y2="100" pathLength="1"/>
+      <text x="-170" y="30">BD ≈ πr</text>
+     </g>
+    </svg>
+    <figcaption>Compasso sempre com abertura r</figcaption>
+   </figure>
+   <div class="panel"></div>
+  </div>
+ </section>
+ <section class="band why">
+  <div class="wrap">
+   <div>
+    <h2 class="sec">Por que funciona</h2>
+    <p>O ponto C fica a uma distância de r · tg 30° do ponto A, ou seja, cerca de 0,577 r. Como D está a 3 r de C, passando por A, o cateto AD mede 3 r menos esse valor. O segmento BD é a hipotenusa do triângulo retângulo ABD.</p>
+    <p class="eq">AC = r · tg 30° ≈ 0,57735 r<br>AD = 3 r − AC ≈ 2,42265 r<br>BD = √( (2r)² + AD² ) ≈ <strong>3,14153 r</strong><br>π r ≈ 3,14159 r</p>
+    <p>A diferença aparece só na quinta casa decimal e é por falta. Por isso o processo é aproximado, mas na prancha é exato para qualquer fim prático. Para a circunferência inteira, basta usar 2 × BD.</p>
+   </div>
+   <div class="calc"></div>
+  </div>
+ </section>
+</article>
+
+<!-- ARQUIMEDES -->
+<article id="arquimedes" data-k="arq" hidden>
+ <header class="band head" style="padding-bottom:20px">
+  <div class="wrap">
+   <div>
+    <p class="kick">Retificação da circunferência</p>
+    <h1>Processo de Arquimedes</h1>
+   </div>
+   <p class="sub">Três diâmetros mais um sétimo do diâmetro dão o comprimento da circunferência inteira. Usa a aproximação π ≈ 22/7.</p>
+  </div>
+ </header>
+ <section class="band" style="padding-top:8px">
+  <div class="wrap stage">
+   <figure>
+    <svg viewBox="-185 -140 380 260" role="img" aria-label="Construção de Arquimedes">
+     <g data-s="1">
+      <circle class="g" cx="0" cy="0" r="50" pathLength="1"/>
+      <line class="g" x1="-50" y1="0" x2="50" y2="0" pathLength="1"/>
+      <circle class="pt" cx="0" cy="0" r="2.6"/><circle class="pt" cx="-50" cy="0" r="2.6"/><circle class="pt" cx="50" cy="0" r="2.6"/>
+      <text x="-4" y="16">O</text><text x="-66" y="4">A</text><text x="56" y="4">B</text>
+      <text x="20" y="-6">d</text>
+     </g>
+     <g data-s="2">
+      <line class="g" x1="-50" y1="0" x2="42.4" y2="-123.2" pathLength="1"/>
+      <g id="rayPts"></g>
+     </g>
+     <g data-s="3">
+      <line class="g" x1="34" y1="-112" x2="50" y2="0" pathLength="1"/>
+     </g>
+     <g data-s="4">
+      <g id="pars"></g>
+      <circle class="pt" cx="-35.7" cy="0" r="3"/>
+      <text x="-42" y="16">D</text>
+     </g>
+     <g data-s="5">
+      <line class="g" x1="-175" y1="90" x2="185" y2="90" pathLength="1"/>
+      <text x="176" y="82">r</text>
+      <path class="g" d="M -61 78 A 100 100 0 0 1 -61 102" pathLength="1"/>
+      <path class="g" d="M 39 78 A 100 100 0 0 1 39 102" pathLength="1"/>
+      <path class="g" d="M 139 78 A 100 100 0 0 1 139 102" pathLength="1"/>
+      <circle class="pt" cx="-160" cy="90" r="3"/><circle class="pt" cx="-60" cy="90" r="2.6"/><circle class="pt" cx="40" cy="90" r="2.6"/><circle class="pt" cx="140" cy="90" r="3"/>
+      <text x="-166" y="108">M</text><text x="136" y="108">P</text>
+      <text x="-114" y="84">d</text><text x="-14" y="84">d</text><text x="86" y="84">d</text>
+     </g>
+     <g data-s="6">
+      <path class="g" d="M 154 82 A 14 14 0 0 1 154 98" pathLength="1"/>
+      <circle class="pt" cx="154.3" cy="90" r="3"/>
+      <text x="152" y="108">E</text>
+      <text x="139" y="76">d/7</text>
+     </g>
+     <g data-s="7">
+      <line class="g" x1="-160" y1="90" x2="154.3" y2="90" pathLength="1"/>
+      <text x="-40" y="116">ME ≈ 2πr</text>
+     </g>
+    </svg>
+    <figcaption>Primeiro compasso com abertura d, depois com abertura AD</figcaption>
+   </figure>
+   <div class="panel"></div>
+  </div>
+ </section>
+ <section class="band why">
+  <div class="wrap">
+   <div>
+    <h2 class="sec">Por que funciona</h2>
+    <p>O comprimento da circunferência é π · d. Arquimedes mostrou que π fica entre 3 + 10/71 e 3 + 1/7. O processo usa o limite de cima, 22/7, que é fácil de construir: três diâmetros inteiros mais um sétimo.</p>
+    <p class="eq">3 d + d/7 = 22/7 · d ≈ <strong>3,14286 d</strong><br>π · d ≈ 3,14159 d<br>erro ≈ 0,0013 d, por excesso</p>
+    <p>É menos preciso que Kochansky, mas é mais fácil de lembrar e entrega a circunferência inteira de uma vez. Num círculo de 6 cm de diâmetro, sobra menos de 0,1 mm.</p>
+   </div>
+   <div class="calc"></div>
+  </div>
+ </section>
+</article>
+
+<!-- ARCOS -->
+<article id="arcos" data-k="arc" hidden>
+ <header class="band head" style="padding-bottom:20px">
+  <div class="wrap">
+   <div>
+    <p class="kick">Retificação de arcos de circunferência</p>
+    <h1>Arco de até 90°</h1>
+   </div>
+   <p class="sub">Um ponto sobre o prolongamento do diâmetro projeta o arco sobre a tangente. Arcos maiores são divididos em partes de até 90° antes de retificar.</p>
+  </div>
+ </header>
+ <section class="band" style="padding-top:8px">
+  <div class="wrap stage">
+   <figure>
+    <svg viewBox="-135 -135 310 330" role="img" aria-label="Retificação de arco menor que 90 graus">
+     <g data-s="1">
+      <circle class="g thin" cx="0" cy="0" r="100"/>
+      <path class="g" d="M 0 -100 A 100 100 0 0 1 86.6 -50" pathLength="1" style="stroke-width:3"/>
+      <circle class="pt" cx="0" cy="0" r="3"/><circle class="pt" cx="0" cy="-100" r="3"/><circle class="pt" cx="86.6" cy="-50" r="3"/>
+      <text x="-16" y="-106">A</text><text x="94" y="-46">B</text><text x="-16" y="4">O</text>
+      <line class="g thin" x1="0" y1="0" x2="86.6" y2="-50"/>
+      <path class="g" d="M 0 -26 A 26 26 0 0 1 22.5 -13" pathLength="1"/>
+      <text x="8" y="-30">α</text>
+     </g>
+     <g data-s="2">
+      <line class="g" x1="0" y1="-100" x2="0" y2="190" pathLength="1"/>
+      <circle class="pt" cx="0" cy="100" r="3"/>
+      <text x="-16" y="104">C</text>
+     </g>
+     <g data-s="3">
+      <line class="g" x1="-8" y1="25" x2="8" y2="25"/><line class="g" x1="-8" y1="50" x2="8" y2="50"/><line class="g" x1="-8" y1="75" x2="8" y2="75"/>
+      <path class="g" d="M -14 173.7 A 75 75 0 0 0 14 173.7" pathLength="1"/>
+      <circle class="pt" cx="0" cy="175" r="3.4"/>
+      <text x="-18" y="180">P</text>
+      <text x="8" y="142">¾ r</text>
+     </g>
+     <g data-s="4">
+      <line class="g" x1="-120" y1="-100" x2="165" y2="-100" pathLength="1"/>
+      <text x="154" y="-108">t</text>
+     </g>
+     <g data-s="5">
+      <line class="g" x1="0" y1="175" x2="105.85" y2="-100" pathLength="1"/>
+      <circle class="pt" cx="105.85" cy="-100" r="3.4"/>
+      <text x="110" y="-108">T</text>
+     </g>
+     <g data-s="6">
+      <line class="g" x1="0" y1="-100" x2="105.85" y2="-100" pathLength="1" style="stroke-width:3"/>
+      <text x="30" y="-112">AT ≈ arco AB</text>
+     </g>
+    </svg>
+    <figcaption>Exemplo com arco de 60°</figcaption>
+   </figure>
+   <div class="panel"></div>
+  </div>
+ </section>
+ <section class="band why">
+  <div class="wrap">
+   <div>
+    <h2 class="sec">Por que funciona</h2>
+    <p>O ponto P fica a 2,75 r do ponto A, sobre a reta do diâmetro. A reta que sai de P e passa por B corta a tangente a uma distância de A que, por semelhança de triângulos, vale:</p>
+    <p class="eq">AT = 2,75 r · sen α ÷ (1,75 + cos α)<br>para α = 90°: AT ≈ <strong>1,5714 r</strong>, arco ≈ 1,5708 r</p>
+    <p>No arco de 90° o resultado é quase exato. Nos ângulos intermediários o erro fica em torno de 1%, sempre por excesso. Alguns livros usam o ponto P a uma distância de 3 r de A (CP = r): esse é melhor em arcos pequenos e pior perto de 90°. Confira qual versão a bibliografia do concurso adota.</p>
+    <p><b>Arco maior que 90°:</b> divida o arco ao meio com a bissetriz do ângulo central (ou em 3 ou 4 partes iguais) até cada parte ter no máximo 90°. Retifique uma parte e multiplique o segmento pelo número de partes.</p>
+   </div>
+   <div class="calc"></div>
+  </div>
+ </section>
+</article>
+
+<style>
+.next .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline}
+.next ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+.next li a{display:inline-block;border:1.5px solid var(--line);padding:8px 14px;color:var(--ink);text-decoration:none}
+.next h2{font-size:22px}
+</style>
+<footer class="band next">
+ <div class="wrap">
+  <h2>Outros pontos do edital</h2>
+  <ul><li><a href="tutorial-topo.html">2 · Sólidos em plano de topo</a></li><li><a href="tutorial-vertical.html">3 · Sólidos em plano vertical</a></li><li><a href="tutorial-plano-cotado.html">4 · Plano em projeção cotada</a></li><li><a href="tutorial-reta-cotada.html">5 · Reta em projeção cotada</a></li><li><a href="./#retificacao">Ver em RA</a></li></ul>
+ </div>
+</footer>
+
+<script>
+{
+const T={
+ koch:{
+  steps:[
+   ["Circunferência dada","Comece pela circunferência dada, com centro O e raio r. Abra o compasso com essa medida e não mude mais: ela será usada em quase toda a construção."],
+   ["Diâmetro AB","Trace o diâmetro vertical AB, passando pelo centro O. A fica em cima e B embaixo."],
+   ["Tangente em A","Pela extremidade A, trace a reta t perpendicular ao diâmetro. Ela toca a circunferência só no ponto A, por isso é tangente."],
+   ["Ângulo de 60°","Com centro em A e abertura r, trace um arco que corta a circunferência no ponto E. O triângulo AOE tem os três lados iguais a r, então o ângulo AÔE mede 60°."],
+   ["Arcos da bissetriz","Ainda com abertura r, trace um arco com centro em A e outro com centro em E. Eles se cruzam no ponto F, fora da circunferência."],
+   ["Reta de 30° e ponto C","Ligue O a F. Essa reta divide o ângulo de 60° ao meio e forma 30° com o diâmetro. Onde ela corta a tangente t, marque o ponto C."],
+   ["Três raios sobre a tangente","A partir de C, marque 3 vezes o raio r sobre a tangente, no sentido que passa por A. As marcas são 1, 2 e, por último, o ponto D."],
+   ["Segmento BD","Ligue D a B. O segmento BD tem praticamente o comprimento da meia circunferência (πr). Duas vezes BD é a circunferência retificada."]
+  ],
+  label:"BD pelo método",real:"meia circunferência real (πr)",
+  f:r=>[Math.sqrt(4+(3-Math.tan(Math.PI/6))**2)*r,Math.PI*r],
+  note:(m,re)=>`A circunferência inteira mede cerca de ${n(2*m,2)} mm. O erro é por falta e fica bem abaixo da espessura de uma lapiseira 0,5.`
+ },
+ arq:{
+  steps:[
+   ["Circunferência e diâmetro","Comece pela circunferência dada, com centro O, e trace o diâmetro AB. A medida AB é o diâmetro d."],
+   ["Semirreta auxiliar","Por A, trace uma semirreta em qualquer direção. Com uma abertura qualquer do compasso, marque sobre ela 7 segmentos iguais, numerados de 1 a 7."],
+   ["Ligar 7 a B","Ligue o ponto 7 à extremidade B do diâmetro."],
+   ["Dividir AB em 7 partes","Pelos pontos 1 a 6, trace paralelas ao segmento 7B. Elas dividem AB em 7 partes iguais (Teorema de Tales). A primeira marca é o ponto D, e AD vale d/7."],
+   ["Três diâmetros na reta r","Trace uma reta suporte r. Com o compasso aberto em d, marque a partir de M o diâmetro 3 vezes seguidas. O fim do terceiro é o ponto P."],
+   ["Somar um sétimo","Abra o compasso na medida AD e, a partir de P, marque mais esse pedaço sobre a reta r. Assim você obtém o ponto E."],
+   ["Segmento ME","O segmento ME mede 3 d + d/7. Ele tem aproximadamente o comprimento da circunferência inteira (2πr)."]
+  ],
+  label:"ME pelo método",real:"circunferência real (2πr)",
+  f:r=>[2*r*22/7,2*Math.PI*r],
+  note:(m,re)=>`O método erra por excesso. Com raio de 30 mm, a diferença ainda fica abaixo de 0,1 mm, mas em desenhos grandes ela começa a aparecer.`
+ },
+ arc:{
+  steps:[
+   ["Arco dado","O arco AB tem centro O e ângulo central α de até 90°. Aqui o exemplo usa α = 60°."],
+   ["Diâmetro por A","Trace o diâmetro que passa pela extremidade A e chega ao ponto C. Prolongue essa reta além de C."],
+   ["Ponto P a ¾ do raio","Divida o raio OC em 4 partes iguais (duas mediatrizes seguidas). Com abertura igual a 3 dessas partes, marque P no prolongamento, a partir de C."],
+   ["Tangente em A","Trace a reta t perpendicular ao diâmetro, passando por A."],
+   ["Reta PB até a tangente","Ligue P a B e prolongue até cortar a tangente t. O ponto de encontro é T."],
+   ["Segmento AT","O segmento AT tem aproximadamente o comprimento do arco AB."]
+  ],
+  param:{label:"Ângulo do arco (°), com raio de 50 mm",min:5,max:90,val:60},
+  label:"AT pelo método",real:"arco real",
+  f:a=>{const t=a*Math.PI/180,r=50;return[2.75*r*Math.sin(t)/(1.75+Math.cos(t)),r*t];},
+  note:(m,re)=>`Erro relativo de ${n(Math.abs(m-re)/re*100,2)}% ${m>re?'por excesso':'por falta'}.`
+ }
+};
+const n=(v,d)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const dist=v=>Math.abs(v)<0.01?n(Math.abs(v)*1000,1)+' µm':n(Math.abs(v),3)+' mm';
+
+/* pontos da semirreta e paralelas de Arquimedes */
+{
+ let p='',q='';
+ for(let k=1;k<=7;k++){const x=-50+12*k,y=-16*k;p+=`<circle class="pt" cx="${x}" cy="${y}" r="2.2"/><text x="${x-12}" y="${y-2}">${k}</text>`;}
+ for(let k=1;k<=6;k++){const x=-50+12*k,y=-16*k,xa=-50+100*k/7;q+=`<line class="g thin" x1="${x}" y1="${y}" x2="${xa}" y2="0"/>`;}
+ document.getElementById('rayPts').innerHTML=p;
+ document.getElementById('pars').innerHTML=q;
+}
+
+function setup(art){
+ const t=T[art.dataset.k],S=t.steps,N=S.length,gs=[...art.querySelectorAll('svg > [data-s]')];
+ const panel=art.querySelector('.panel');
+ panel.innerHTML=`<div class="count"><b class="num">1</b><span>de ${N} passos</span></div><h2 class="ttl"></h2><p class="txt" aria-live="polite"></p><div class="dots">${S.map((s,i)=>`<button type="button" data-i="${i+1}" aria-label="Passo ${i+1}: ${s[0]}">${i+1}</button>`).join('')}</div><div class="nav"><button class="pv" type="button">Voltar</button><button class="nx" type="button">Próximo passo</button><button class="rp" type="button">Repetir</button></div><p class="hint">Dica: use as setas do teclado para navegar.</p>`;
+ const $=s=>panel.querySelector(s),dots=$('.dots'),pv=$('.pv'),nx=$('.nx');
+ let cur=1;
+ function show(k){
+  cur=Math.max(1,Math.min(N,k));
+  gs.forEach(g=>{const s=+g.dataset.s;g.classList.remove('now','old','hide');if(s>cur)g.classList.add('hide');else if(s<cur)g.classList.add('old');});
+  const g=gs.find(g=>+g.dataset.s===cur);void g.getBoundingClientRect();g.classList.add('now');
+  $('.num').textContent=cur;$('.ttl').textContent=S[cur-1][0];$('.txt').textContent=S[cur-1][1];
+  [...dots.children].forEach((b,i)=>{b.removeAttribute('aria-current');b.classList.toggle('done',i+1<cur);if(i+1===cur)b.setAttribute('aria-current','step');});
+  pv.disabled=cur===1;nx.textContent=cur===N?'Recomeçar':'Próximo passo';
+ }
+ nx.addEventListener('click',()=>show(cur===N?1:cur+1));
+ pv.addEventListener('click',()=>show(cur-1));
+ $('.rp').addEventListener('click',()=>{const g=gs.find(g=>+g.dataset.s===cur);g.classList.remove('now');void g.getBoundingClientRect();g.classList.add('now');});
+ dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i);});
+ art._go=d=>show(cur+d);
+ art._show=show;
+
+ const id=art.id,c=art.querySelector('.calc'),P=t.param||{label:'Raio da circunferência (mm)',min:5,max:150,val:30};
+ c.innerHTML=`<h2 class="sec">Teste com os seus valores</h2><label for="${id}-rr">${P.label}</label><div class="row"><input id="${id}-rr" type="range" min="${P.min}" max="${P.max}" step="1" value="${P.val}"><input id="${id}-rn" type="number" min="1" max="${t.param?P.max:1000}" step="1" value="${P.val}" aria-label="${P.label}"></div><div class="res"><div><b class="o1"></b><span>${t.label}</span></div><div><b class="o2"></b><span>${t.real}</span></div><div class="err"><b class="o3"></b><span>diferença</span></div></div><p class="o4" style="margin-top:16px"></p>`;
+ const rr=c.querySelector('[type=range]'),rn=c.querySelector('[type=number]');
+ function calc(r){const[m,re]=t.f(r);c.querySelector('.o1').textContent=n(m,3)+' mm';c.querySelector('.o2').textContent=n(re,3)+' mm';c.querySelector('.o3').textContent=(m>re?'+ ':'− ')+dist(m-re);c.querySelector('.o4').textContent=t.note(m,re);}
+ rr.addEventListener('input',()=>{rn.value=rr.value;calc(+rr.value);});
+ rn.addEventListener('input',()=>{let v=+rn.value;if(v>0){if(t.param)v=Math.min(v,P.max);if(v<=P.max)rr.value=v;calc(v);}});
+ calc(P.val);
+}
+const arts=[...document.querySelectorAll('article')];
+arts.forEach(setup);
+let active=arts[0];
+function route(){
+ const h=location.hash.slice(1);
+ active=arts.find(a=>a.id===h)||arts[0];
+ arts.forEach(a=>a.hidden=a!==active);
+ document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',false));
+ const tab=document.querySelector(`.tabs a[href="#${active.id}"]`);if(tab)tab.setAttribute('aria-current','page');
+ active._show(1);
+}
+window.addEventListener('hashchange',route);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')active._go(1);if(e.key==='ArrowLeft')active._go(-1);});
+route();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sólidos em plano vertical</title>
+<meta name="claude:search" content="Tutoriais interativos de geometria descritiva em dupla projeção ortogonal: prisma assentado num plano vertical com rebatimento sobre o plano horizontal, e seção plana de um prisma por plano vertical. Notação da UFPR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#14181d,#ecedef);--mute:light-dark(#5b636c,#a3aab2);--line:light-dark(#d9dde2,#2c3138);--grid:light-dark(#eef1f4,#1a1e23);--red:light-dark(#e4002b,#ff4d5e);--soft:light-dark(#f4f5f7,#1b1f24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;font-stretch:112%;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{border-top:10px solid var(--ink);padding-bottom:0}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-stretch:112%;font-size:20px}
+.brand span{color:var(--mute);font-weight:500;font-stretch:100%;font-size:15px;margin-left:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.next .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline}
+.next ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+.next li a,.next li span{display:inline-block;border:1.5px solid var(--line);padding:8px 14px;color:var(--ink);text-decoration:none}
+.next li span{color:var(--mute)}
+.next h2{font-size:22px}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 32px;border-top:3px solid var(--ink)}
+.gl div{padding:14px 0;border-bottom:1.5px solid var(--line)}
+.gl b{display:block;font-size:19px}
+.gl code{font:700 17px Archivo,sans-serif;color:var(--red)}
+.gl p{margin:4px 0 0;color:var(--mute)}
+.inp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:8px}
+.inp label{font-weight:700;font-size:15px}
+.inp input{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink)}
+</style>
+<div class="band top"><div class="wrap"><div class="brand">Traço a traço<span>ponto 3 · sólidos em plano vertical</span></div><nav class="tabs" aria-label="Tutoriais"><a href="#prisma">Prisma</a><a href="#secao">Seção plana</a></nav></div></div>
+<style>
+.head .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,52px)}
+.kick{color:var(--mute);margin:0 0 6px}
+p.sub{max-width:52ch;margin:0;color:var(--mute)}
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:stretch}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;border:1.5px solid var(--ink);background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;position:relative;padding-bottom:28px}
+figure svg{display:block;width:100%;height:auto}
+svg .g{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round}
+svg .thin{stroke-width:.9;stroke-dasharray:5 4}
+svg text{fill:var(--ink);font:600 12px Archivo,sans-serif;stroke:none}
+svg .pt{fill:var(--ink);stroke:none}
+svg [data-s]{transition:opacity .3s}
+svg .hide{opacity:0}
+svg .old{opacity:.42}
+svg .now .g{stroke:var(--red);stroke-width:2.2}
+svg .now .g.thin{stroke-width:1.2}
+svg .now text{fill:var(--red)}
+svg .now .pt{fill:var(--red)}
+svg .now .g{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s ease-out .1s forwards}
+svg .now .g.thin{stroke-dasharray:5 4;stroke-dashoffset:0;animation:pop .6s ease-out both}
+svg .now .pt,svg .now text{animation:pop .4s ease-out .6s both}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0}}
+figcaption{position:absolute;left:12px;bottom:6px;font-size:13px;color:var(--mute)}
+.panel{display:flex;flex-direction:column;gap:18px}
+.count{display:flex;align-items:baseline;gap:10px}
+.count b{font-size:clamp(56px,8vw,88px);font-weight:800;font-stretch:112%;line-height:.9;color:var(--red)}
+.count span{color:var(--mute)}
+.ttl{font-size:clamp(22px,2.6vw,28px)}
+.txt{margin:0;font-size:17px;max-width:46ch;min-height:6.2em}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dots button{width:44px;height:44px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:700}
+.dots button[aria-current=step]{background:var(--ink);color:var(--bg)}
+.dots button.done{background:var(--soft)}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.nav button{min-height:48px;padding:0 20px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:700}
+.nav .nx{background:var(--red);border-color:var(--red);color:#fff;flex:1}
+.nav button:disabled{opacity:.35;cursor:default}
+.hint{font-size:13px;color:var(--mute);margin:0}
+.why{background:var(--soft);border-block:1.5px solid var(--ink)}
+.why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:820px){.why .wrap{grid-template-columns:minmax(0,1fr)}}
+h2.sec{font-size:clamp(26px,3.4vw,38px);margin-bottom:14px}
+.why p{max-width:62ch}
+.calc label{display:block;font-weight:700;margin-bottom:6px}
+.calc .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.calc input[type=range]{flex:1;accent-color:var(--red);height:44px}
+.calc input[type=number]{width:96px;font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;border-top:3px solid var(--ink)}
+.res div{padding:12px 12px 0 0}
+.res b{display:block;font-size:clamp(22px,3vw,34px);font-weight:800;font-stretch:112%;line-height:1.1}
+.res .err b{color:var(--red)}
+.res span{font-size:13px;color:var(--mute)}
+.eq{font-variant-numeric:tabular-nums;line-height:1.9}
+.eq strong{color:var(--red)}
+article[hidden]{display:none}
+</style>
+<style>svg .hid{stroke-dasharray:5 4;stroke-width:1}svg .now .g.hid{stroke-dasharray:5 4;stroke-dashoffset:0;animation:pop .6s both}svg .lt{stroke-width:1.6}svg .mask{stroke:var(--bg);stroke-width:5}svg .sec{fill:var(--red);fill-opacity:.14;stroke:var(--red)}svg .old .sec{fill:var(--ink)}
+.note{font-size:14px;color:var(--mute);max-width:none;margin:0 0 4px}</style><article id="prisma" data-k="pri">
+ <header class="band head" style="padding-bottom:20px"><div class="wrap"><div><p class="kick">Sólido assentado em plano vertical</p><h1>Prisma em plano vertical</h1></div><p class="sub">Prisma quadrangular regular com a base num plano vertical β a 30° com π″: centro O com cota 30, lado 40 e altura 40 (mm).</p></div></header>
+ <section class="band" style="padding-top:8px"><div class="wrap stage">
+  <figure><svg viewBox="-40 -185 470 480" role="img" aria-label="Prisma em plano vertical"><g data-s="1"><line class="g lt" x1="-30" y1="0" x2="420" y2="0"/><text x="400" y="-6">LT</text><line class="g" x1="0" y1="0" x2="350.7" y2="202.5"/><text x="324.7" y="214.5">βπ′</text><line class="g" x1="0" y1="0" x2="0" y2="-170"/><text x="6" y="-164">βπ″</text><circle class="pt" cx="259.8" cy="-90" r="2.8"/><circle class="pt" cx="259.8" cy="150.0" r="2.8"/><line class="g thin" x1="259.8" y1="-90" x2="259.8" y2="150.0"/><text x="265.8" y="-96">O″</text><text x="241.8" y="164.0">O′</text></g><g data-s="2"><line class="g" x1="259.8" y1="150.0" x2="304.8" y2="72.1" pathLength="1"/><circle class="pt" cx="304.8" cy="72.1" r="2.8"/><text x="312.8" y="76.1">O₀</text><text x="288.3" y="117.0">30</text></g><g data-s="3"><polygon class="g" points="222.8,94.0 326.8,154.0 386.8,50.1 282.8,-9.9" pathLength="1"/><circle class="pt" cx="222.8" cy="94.0" r="2.8"/><text x="203.8" y="101.4">A₀</text><circle class="pt" cx="326.8" cy="154.0" r="2.8"/><text x="323.8" y="170.6">B₀</text><circle class="pt" cx="386.8" cy="50.1" r="2.8"/><text x="393.0" y="50.7">C₀</text><circle class="pt" cx="282.8" cy="-9.9" r="2.8"/><text x="273.0" y="-18.5">D₀</text></g><g data-s="4"><line class="g thin" x1="222.8" y1="94.0" x2="207.8" y2="120.0"/><line class="g thin" x1="326.8" y1="154.0" x2="311.8" y2="180.0"/><line class="g thin" x1="386.8" y1="50.1" x2="311.8" y2="180.0"/><line class="g thin" x1="282.8" y1="-9.9" x2="207.8" y2="120.0"/><line class="g" x1="207.8" y1="120.0" x2="311.8" y2="180.0" pathLength="1"/><circle class="pt" cx="207.8" cy="120.0" r="2.8"/><circle class="pt" cx="311.8" cy="180.0" r="2.8"/><text x="197.8" y="140.0">A′≡D′</text><text x="303.8" y="200.0">B′≡C′</text></g><g data-s="5"><line class="g thin" x1="207.8" y1="120.0" x2="207.8" y2="-30"/><line class="g thin" x1="311.8" y1="180.0" x2="311.8" y2="-30"/><polygon class="g" points="207.8,-30 311.8,-30 311.8,-150 207.8,-150" pathLength="1"/><circle class="pt" cx="207.8" cy="-30" r="2.8"/><text x="196.9" y="-13.8">A″</text><circle class="pt" cx="311.8" cy="-30" r="2.8"/><text x="315.9" y="-18.3">B″</text><circle class="pt" cx="311.8" cy="-150" r="2.8"/><text x="315.9" y="-153.7">C″</text><circle class="pt" cx="207.8" cy="-150" r="2.8"/><text x="196.9" y="-158.2">D″</text></g><g data-s="6"><line class="g" x1="207.8" y1="120.0" x2="147.8" y2="223.9" pathLength="1"/><line class="g" x1="311.8" y1="180.0" x2="251.8" y2="283.9" pathLength="1"/><line class="g" x1="147.8" y1="223.9" x2="251.8" y2="283.9" pathLength="1"/><circle class="pt" cx="147.8" cy="223.9" r="2.8"/><circle class="pt" cx="251.8" cy="283.9" r="2.8"/><text x="103.8" y="231.9">E′≡H′</text><text x="259.8" y="293.9">F′≡G′</text><text x="133.8" y="171.9">h = 40</text><line class="g thin" x1="147.8" y1="223.9" x2="147.8" y2="-30"/><line class="g thin" x1="251.8" y1="283.9" x2="251.8" y2="-30"/><line class="g" x1="207.8" y1="-30" x2="147.8" y2="-30" pathLength="1"/><line class="g" x1="311.8" y1="-30" x2="251.8" y2="-30" pathLength="1"/><line class="g" x1="311.8" y1="-150" x2="251.8" y2="-150" pathLength="1"/><line class="g" x1="207.8" y1="-150" x2="147.8" y2="-150" pathLength="1"/><polygon class="g" points="147.8,-30 251.8,-30 251.8,-150 147.8,-150" pathLength="1"/><circle class="pt" cx="147.8" cy="-30" r="2.8"/><text x="130.9" y="-18.3">E″</text><circle class="pt" cx="251.8" cy="-30" r="2.8"/><text x="249.9" y="-13.8">F″</text><circle class="pt" cx="251.8" cy="-150" r="2.8"/><text x="249.9" y="-158.2">G″</text><circle class="pt" cx="147.8" cy="-150" r="2.8"/><text x="130.9" y="-153.7">H″</text></g><g data-s="7"><line class="g" x1="207.8" y1="-30" x2="311.8" y2="-30" pathLength="1"/><line class="g" x1="311.8" y1="-150" x2="311.8" y2="-30" pathLength="1"/><line class="g" x1="311.8" y1="-150" x2="207.8" y2="-150" pathLength="1"/><line class="mask" x1="207.8" y1="-30" x2="207.8" y2="-150"/><line class="g hid" x1="207.8" y1="-30" x2="207.8" y2="-150"/><line class="g" x1="251.8" y1="-30" x2="147.8" y2="-30" pathLength="1"/><line class="g" x1="251.8" y1="-30" x2="251.8" y2="-150" pathLength="1"/><line class="g" x1="147.8" y1="-150" x2="251.8" y2="-150" pathLength="1"/><line class="g" x1="147.8" y1="-150" x2="147.8" y2="-30" pathLength="1"/><line class="g" x1="251.8" y1="-30" x2="311.8" y2="-30" pathLength="1"/><line class="g" x1="207.8" y1="-30" x2="147.8" y2="-30" pathLength="1"/><line class="g" x1="311.8" y1="-150" x2="251.8" y2="-150" pathLength="1"/><line class="g" x1="147.8" y1="-150" x2="207.8" y2="-150" pathLength="1"/><line class="g" x1="207.8" y1="120.0" x2="311.8" y2="180.0" pathLength="1"/><line class="g" x1="311.8" y1="180.0" x2="311.8" y2="180.0" pathLength="1"/><line class="g" x1="311.8" y1="180.0" x2="207.8" y2="120.0" pathLength="1"/><line class="g" x1="207.8" y1="120.0" x2="207.8" y2="120.0" pathLength="1"/><line class="g" x1="251.8" y1="283.9" x2="147.8" y2="223.9" pathLength="1"/><line class="g" x1="251.8" y1="283.9" x2="251.8" y2="283.9" pathLength="1"/><line class="g" x1="147.8" y1="223.9" x2="251.8" y2="283.9" pathLength="1"/><line class="g" x1="147.8" y1="223.9" x2="147.8" y2="223.9" pathLength="1"/><line class="g" x1="251.8" y1="283.9" x2="311.8" y2="180.0" pathLength="1"/><line class="g" x1="207.8" y1="120.0" x2="147.8" y2="223.9" pathLength="1"/><line class="g" x1="311.8" y1="180.0" x2="251.8" y2="283.9" pathLength="1"/><line class="g" x1="147.8" y1="223.9" x2="207.8" y2="120.0" pathLength="1"/></g></svg><figcaption>Plano β vertical, 30° com π″</figcaption></figure>
+  <div class="panel"></div>
+ </div></section>
+ <section class="band why"><div class="wrap"><div><h2 class="sec">Por que funciona</h2>
+<p>O plano vertical é perpendicular a π′. Tudo o que está nele tem a projeção horizontal sobre o traço βπ′ (acumulação). Para ver a base em VG, o plano é rebatido sobre π′ em torno de βπ′, e cada ponto se afasta do traço uma distância igual à sua cota.</p>
+<p>É o raciocínio do plano de topo com os papéis trocados: lá o rebatimento usa afastamentos e é feito sobre π″; aqui usa cotas e é feito sobre π′.</p><p class="note">Notação da apostila de Geometria Descritiva do DEGRAF/UFPR: π′ plano horizontal, π″ plano vertical, A′ projeção horizontal, A″ projeção vertical, A₀ ponto rebatido. Cotas acima da LT, afastamentos abaixo (1º diedro). Medidas em mm.</p></div>
+<div><h2 class="sec">O que guardar</h2>
+<p>As arestas laterais do prisma reto são perpendiculares ao plano vertical, portanto horizontais: aparecem em VG na projeção horizontal (perpendiculares a βπ′) e paralelas à LT na projeção vertical.</p>
+<p>Os lados da base paralelos a βπ′ são horizontais; os outros são verticais e viram pontos em π′, por isso A′≡D′ e B′≡C′.</p></div></div></section>
+</article><article id="secao" data-k="sec" hidden>
+ <header class="band head" style="padding-bottom:20px"><div class="wrap"><div><p class="kick">Seção plana</p><h1>Seção por plano vertical</h1></div><p class="sub">Prisma quadrangular regular com base em π′ cortado pelo plano vertical θ, que forma 30° com π″.</p></div></header>
+ <section class="band" style="padding-top:8px"><div class="wrap stage">
+  <figure><svg viewBox="-240 -270 590 520" role="img" aria-label="Seção por plano vertical"><g data-s="1"><line class="g lt" x1="-60" y1="0" x2="330" y2="0"/><text x="312" y="-6">LT</text><line class="g" x1="120" y1="0" x2="240" y2="0"/><line class="g" x1="240" y1="0" x2="240" y2="0"/><line class="g" x1="240" y1="0" x2="120" y2="0"/><line class="g" x1="120" y1="0" x2="120" y2="0"/><line class="g" x1="240" y1="-200" x2="120" y2="-200"/><line class="g" x1="240" y1="-200" x2="240" y2="-200"/><line class="g" x1="120" y1="-200" x2="240" y2="-200"/><line class="g" x1="120" y1="-200" x2="120" y2="-200"/><line class="g" x1="240" y1="-200" x2="240" y2="0"/><line class="g" x1="120" y1="0" x2="120" y2="-200"/><line class="g" x1="240" y1="0" x2="240" y2="-200"/><line class="g" x1="120" y1="-200" x2="120" y2="0"/><line class="g" x1="120" y1="60.0" x2="240" y2="60.0"/><line class="g" x1="240" y1="180.0" x2="240" y2="60.0"/><line class="g" x1="240" y1="180.0" x2="120" y2="180.0"/><line class="g" x1="120" y1="60.0" x2="120" y2="180.0"/><line class="g" x1="240" y1="60.0" x2="120" y2="60.0"/><line class="g" x1="240" y1="60.0" x2="240" y2="180.0"/><line class="g" x1="120" y1="180.0" x2="240" y2="180.0"/><line class="g" x1="120" y1="180.0" x2="120" y2="60.0"/><line class="g" x1="240" y1="60.0" x2="240" y2="60.0"/><line class="g" x1="120" y1="60.0" x2="120" y2="60.0"/><line class="g" x1="240" y1="180.0" x2="240" y2="180.0"/><line class="g" x1="120" y1="180.0" x2="120" y2="180.0"/><text x="62" y="56.0">A′≡E′</text><text x="246" y="54.0">B′≡F′</text><text x="246" y="196.0">C′≡G′</text><text x="62" y="196.0">D′≡H′</text><text x="62" y="-206">E″≡H″</text><text x="246" y="-206">F″≡G″</text><text x="62" y="16">A″≡D″</text><text x="246" y="16">B″≡C″</text><line class="g" x1="40.0" y1="0" x2="303.264" y2="152.0"/><text x="307.3" y="160.0">θπ′</text><line class="g" x1="40.0" y1="0" x2="40.0" y2="-250"/><text x="46.0" y="-244">θπ″</text></g><g data-s="2"><circle class="pt" cx="143.9" cy="60.0" r="3.4"/><circle class="pt" cx="240" cy="115.5" r="3.4"/><text x="103.9" y="84.0">M′≡Q′</text><text x="248" y="111.5">N′≡P′</text></g><g data-s="3"><line class="g thin" x1="143.9" y1="60.0" x2="143.9" y2="-200"/><line class="g thin" x1="240" y1="115.5" x2="240" y2="-200"/><circle class="pt" cx="143.9" cy="0" r="3"/><circle class="pt" cx="240" cy="0" r="3"/><circle class="pt" cx="240" cy="-200" r="3"/><circle class="pt" cx="143.9" cy="-200" r="3"/><polygon class="g" points="143.9,0 240,0 240,-200 143.9,-200" pathLength="1"/><text x="129.9" y="30">M″</text><text x="242" y="30">N″</text><text x="244" y="-208">P″</text><text x="119.9" y="-208">Q″</text></g><g data-s="4"><path class="g thin" d="M143.9 60.0 A 120.0 120.0 0 0 1 -80.0 0"/><path class="g thin" d="M240 115.5 A 231.0 231.0 0 0 1 -191.0 0"/><line class="g thin" x1="-80.0" y1="0" x2="-80.0" y2="-200"/><line class="g thin" x1="-191.0" y1="0" x2="-191.0" y2="-200"/><circle class="pt" cx="-80.0" cy="0" r="3.2"/><circle class="pt" cx="-191.0" cy="0" r="3.2"/><circle class="pt" cx="-191.0" cy="-200" r="3.2"/><circle class="pt" cx="-80.0" cy="-200" r="3.2"/><text x="-76.0" y="18">M₀</text><text x="-205.0" y="18">N₀</text><text x="-205.0" y="-208">P₀</text><text x="-76.0" y="-208">Q₀</text></g><g data-s="5"><polygon class="g sec" points="-80.0,0 -191.0,0 -191.0,-200 -80.0,-200"/><polygon class="g" points="-80.0,0 -191.0,0 -191.0,-200 -80.0,-200" pathLength="1"/><text x="-173.5" y="-95.0">seção em VG</text></g></svg><figcaption>A seção aparece em VG no rebatimento sobre π″</figcaption></figure>
+  <div class="panel"></div>
+ </div></section>
+ <section class="band why"><div class="wrap"><div><h2 class="sec">Por que funciona</h2>
+<p>O plano secante θ é vertical, então a seção fica acumulada sobre θπ′ na projeção horizontal: os pontos saem da interseção de θπ′ com as faces do prisma. A projeção vertical vem pelas linhas de chamada.</p>
+<p>Para a VG, θ é rebatido sobre π″ em torno de θπ″: cada ponto gira até a LT, mantendo a distância até o traço, e conserva a sua cota. Assim a seção não se sobrepõe às projeções do prisma.</p><p class="note">Notação da apostila de Geometria Descritiva do DEGRAF/UFPR: π′ plano horizontal, π″ plano vertical, A′ projeção horizontal, A″ projeção vertical, A₀ ponto rebatido. Cotas acima da LT, afastamentos abaixo (1º diedro). Medidas em mm.</p></div>
+<div><h2 class="sec">Conferindo o resultado</h2>
+<p>As arestas laterais do prisma são verticais, então θ corta duas faces laterais ao longo de toda a altura: a seção é um retângulo com 50 de altura e cerca de 27,7 de largura.</p>
+<p>A apostila do DEGRAF traz exercícios com plano vertical a 30° com π″ aplicado a prisma, tetraedro, cilindro e cone (p. 70).</p></div></div></section>
+</article>
+<footer class="band next"><div class="wrap"><h2>Outros pontos do edital</h2><ul><li><a href="tutorial-retificacao.html">1 · Retificação</a></li><li><a href="tutorial-topo.html">2 · Sólidos em plano de topo</a></li><li><a href="tutorial-plano-cotado.html">4 · Plano em projeção cotada</a></li><li><a href="tutorial-reta-cotada.html">5 · Reta em projeção cotada</a></li><li><a href="./#vertical">Ver em RA</a></li></ul></div></footer>
+<script>
+{
+const n=(v,d)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const T={
+pri:{steps:[
+["Dados","Trace a LT e o plano vertical β: o traço horizontal βπ′ faz 30° com a LT e o traço vertical βπ″ é perpendicular à LT. O centro O está em β com cota 30: O′ fica sobre βπ′."],
+["Rebater o centro","Rebata β sobre π′ em torno de βπ′. Por O′, trace uma perpendicular a βπ′ e marque 30 (a cota de O): é O₀."],
+["Base em VG","No rebatimento, desenhe o quadrado de lado 40 com centro O₀, dois lados paralelos e dois perpendiculares a βπ′: A₀, B₀, C₀ e D₀."],
+["Projeção horizontal da base","Volte cada vértice ao traço por perpendiculares a βπ′. A e D caem no mesmo ponto, e B e C também: A′≡D′ e B′≡C′."],
+["Projeção vertical da base","Suba linhas de chamada de A′ e de B′ e marque as cotas lidas no rebatimento (distância de cada vértice rebatido até βπ′). Sai o retângulo A″B″C″D″."],
+["Outra base","As arestas laterais são horizontais: em π′ são perpendiculares a βπ′ e medem 40 em VG (E′≡H′, F′≡G′). Em π″ são paralelas à LT; as linhas de chamada dão E″, F″, G″ e H″."],
+["Arestas e visibilidade","Complete as duas projeções. Na projeção vertical, as arestas escondidas pelo próprio prisma ficam tracejadas."]]},
+sec:{steps:[
+["Prisma e plano secante","O prisma tem a base em π′ e arestas verticais. O plano vertical θ faz 30° com π″: θπ′ inclinado e θπ″ perpendicular à LT."],
+["Seção acumulada","Na projeção horizontal, θ é uma reta. Marque onde θπ′ corta o contorno do prisma: M′≡Q′ na face A′B′ e N′≡P′ na face B′C′."],
+["Projeção vertical","Suba linhas de chamada: M″ e N″ ficam na base (cota 0) e Q″ e P″ no topo (cota 50). Ligue M″N″P″Q″."],
+["Rebater θ sobre π″","Gire θ em torno de θπ″ até coincidir com π″. Com centro no ponto em que θπ′ encontra a LT, leve M′ e N′ até a LT com arcos. Dali, suba as cotas: 0 para M e N e 50 para Q e P. Saem M₀, N₀, P₀ e Q₀."],
+["Seção em VG","Ligue M₀N₀P₀Q₀ e hachure: um retângulo de 50 por cerca de 27,7, a seção em verdadeira grandeza."]]}
+};
+function setup(art){
+ const t=T[art.dataset.k],S=t.steps,N=S.length,gs=[...art.querySelectorAll('svg > [data-s]')];
+ const panel=art.querySelector('.panel');
+ panel.innerHTML=`<div class="count"><b class="num">1</b><span>de ${N} passos</span></div><h2 class="ttl"></h2><p class="txt" aria-live="polite"></p><div class="dots">${S.map((s,i)=>`<button type="button" data-i="${i+1}" aria-label="Passo ${i+1}: ${s[0]}">${i+1}</button>`).join('')}</div><div class="nav"><button class="pv" type="button">Voltar</button><button class="nx" type="button">Próximo passo</button><button class="rp" type="button">Repetir</button></div><p class="hint">Dica: use as setas do teclado para navegar.</p>`;
+ const $=s=>panel.querySelector(s),dots=$('.dots'),pv=$('.pv'),nx=$('.nx');
+ let cur=1;
+ function show(k){
+  cur=Math.max(1,Math.min(N,k));
+  gs.forEach(g=>{const s=+g.dataset.s;g.classList.remove('now','old','hide');if(s>cur)g.classList.add('hide');else if(s<cur)g.classList.add('old');});
+  const g=gs.find(g=>+g.dataset.s===cur);void g.getBoundingClientRect();g.classList.add('now');
+  $('.num').textContent=cur;$('.ttl').textContent=S[cur-1][0];$('.txt').textContent=S[cur-1][1];
+  [...dots.children].forEach((b,i)=>{b.removeAttribute('aria-current');b.classList.toggle('done',i+1<cur);if(i+1===cur)b.setAttribute('aria-current','step');});
+  pv.disabled=cur===1;nx.textContent=cur===N?'Recomeçar':'Próximo passo';
+ }
+ nx.addEventListener('click',()=>show(cur===N?1:cur+1));
+ pv.addEventListener('click',()=>show(cur-1));
+ $('.rp').addEventListener('click',()=>{const g=gs.find(g=>+g.dataset.s===cur);g.classList.remove('now');void g.getBoundingClientRect();g.classList.add('now');});
+ dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i);});
+ art._go=d=>show(cur+d);art._show=show;
+}
+const arts=[...document.querySelectorAll('article')];
+arts.forEach(setup);
+let active=arts[0];
+function route(){
+ const h=location.hash.slice(1);
+ active=arts.find(a=>a.id===h)||arts[0];
+ arts.forEach(a=>a.hidden=a!==active);
+ document.querySelectorAll('.tabs a').forEach(a=>a.removeAttribute('aria-current'));
+ const tab=document.querySelector(`.tabs a[href="#${active.id}"]`);if(tab)tab.setAttribute('aria-current','page');
+ active._show(1);
+}
+window.addEventListener('hashchange',route);
+document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')active._go(1);if(e.key==='ArrowLeft')active._go(-1);});
+route();
+
+}
+</script>
+</body>
+</html>
