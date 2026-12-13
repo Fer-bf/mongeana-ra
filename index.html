@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projeção mongeana em RA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:light;--ink:#14181d;--mute:#5b636c;--red:#e4002b;--soft:#f4f5f7}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
+header{border-top:10px solid var(--ink);padding:20px max(5vw,16px) 8px}
+.brand{font-weight:800;font-size:18px}.brand span{color:var(--mute);font-weight:500;margin-left:6px}
+h1{font-size:clamp(30px,6vw,48px);font-weight:800;font-stretch:112%;line-height:1.05;margin:14px 0 6px}
+p.sub{margin:0;color:var(--mute);max-width:56ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:16px max(5vw,16px) 12px}
+.tabs button{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:700 16px Archivo,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+main{padding:0 max(5vw,16px) 32px}
+model-viewer{width:100%;height:min(68vh,620px);background:var(--soft);border:1.5px solid var(--ink);--poster-color:transparent}
+.hs{background:rgba(255,255,255,.85);border:0;border-radius:4px;padding:1px 6px;font:700 14px Archivo,sans-serif;color:var(--ink);pointer-events:none;white-space:nowrap}
+.hs.r{color:var(--red)}
+#ar{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);min-height:48px;padding:0 22px;border:0;background:var(--red);color:#fff;font:700 17px Archivo,sans-serif;border-radius:999px}
+#txt{font-size:17px;max-width:62ch;margin:16px 0 8px}
+.small{font-size:14px;color:var(--mute);max-width:70ch}
+</style>
+</head>
+<body>
+<header><div class="brand">Traço a traço<span>projeção mongeana em realidade aumentada</span></div>
+<h1>Projeção mongeana em RA</h1>
+<p class="sub">Gire a maquete com o dedo. No celular, toque em "Ver no seu espaço" e aponte para a mesa.</p></header>
+<div class="tabs" role="group" aria-label="Modelo">
+<button type="button" data-m="ponto" aria-pressed="true">Ponto</button>
+<button type="button" data-m="topo" aria-pressed="false">Plano de topo</button>
+<button type="button" data-m="vertical" aria-pressed="false">Plano vertical</button>
+</div>
+<main>
+<model-viewer id="mv" src="ponto.glb" alt="Maquete 3D da projeção mongeana" camera-controls touch-action="pan-y" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" shadow-intensity="0.6" camera-orbit="35deg 70deg auto" exposure="1.1">
+<button slot="ar-button" id="ar">Ver no seu espaço</button>
+</model-viewer>
+<p id="txt"></p>
+<p class="small">Notação da apostila de Geometria Descritiva do DEGRAF/UFPR: π′ plano horizontal, π″ plano vertical, A′ projeção horizontal, A″ projeção vertical. No iPhone, a RA abre no Quick Look e os rótulos não aparecem dentro dela.</p>
+</main>
+<script>
+const FILES={ponto:'ponto.glb',topo:'topo_piramide.glb',vertical:'vertical_prisma.glb'};
+const HOT={"ponto": {"A": [0.0575, 0.11, 0.075], "A′": [0.06, 0.0, 0.075], "A″": [0.06, 0.11, 0.0], "π′": [-0.175, 0.0, 0.15], "π″": [-0.175, 0.155, 0.0], "LT": [0.22, 0.0, 0.0], "1º diedro": [-0.1375, 0.0875, 0.0875], "2º diedro": [-0.1375, 0.0875, -0.0875], "3º diedro": [-0.1375, -0.0875, -0.0875], "4º diedro": [-0.1375, -0.0875, 0.0875]}, "topo": {"α": [0.0225, 0.1689, -0.155], "απ″": [0.0325, 0.1862, 0.0], "απ′": [-0.0675, 0.0, 0.175], "V": [-0.1433, 0.1566, 0.075], "LT": [0.22, 0.0, 0.0], "π′": [-0.175, 0.0, 0.15], "π″": [0.15, 0.155, 0.0]}, "vertical": {"β": [0.0225, 0.16, 0.1689], "βπ″": [-0.0675, 0.1775, 0.0], "βπ′": [0.03, 0.0, 0.1819], "LT": [0.22, 0.0, 0.0], "π′": [0.15, 0.0, -0.15], "π″": [0.15, 0.155, 0.0]}};
+const TXT={
+ponto:'O ponto A(20, 30, 40) está no 1º diedro. A′ é a sua projeção em π′ (horizontal) e A″ em π″ (vertical). A cota é a distância de A até π′; o afastamento, a distância até π″.',
+topo:'O plano de topo α é perpendicular a π″ e forma 60° com π′. Tudo o que está em α se projeta em π″ sobre o traço απ″: é a acumulação. A pirâmide tem a base em α.',
+vertical:'O plano vertical β é perpendicular a π′ e forma 60° com π″. Tudo o que está em β se projeta em π′ sobre o traço βπ′. O prisma tem a base em β.'};
+const mv=document.getElementById('mv'),txt=document.getElementById('txt');
+function show(m){
+ mv.src=FILES[m];txt.textContent=TXT[m];
+ mv.querySelectorAll('.hs').forEach(h=>h.remove());
+ Object.entries(HOT[m]).forEach(([k,p],i)=>{const b=document.createElement('div');b.className='hs'+(k==='A'||k==='V'?' r':'');b.slot='hotspot-'+i;b.dataset.position=p.join(' ');b.textContent=k;mv.appendChild(b);});
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ history.replaceState(null,'','#'+m);
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.m)));
+show(FILES[location.hash.slice(1)]?location.hash.slice(1):'ponto');
+</script>
+</body>
+</html>
